@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Foto {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  url_arquivo   String
+  local_arquivo String
+  produto_id    String?  @db.Uuid
+  produto       Produto? @relation(fields: [produto_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("fotos")
+}
+
+model Produto {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nome         String     @db.VarChar(255)
+  descricao    String     @default("Sem descrição.")
+  quantidade   Int        @default(0)
+  valorMinimo  Decimal    @default(0) @map("valor_minimo") @db.Decimal(10, 2)
+  valorMaximo  Decimal    @default(0) @map("valor_maximo") @db.Decimal(10, 2)
+  localizacao  String?
+  estado       TipoEstado
+  vendidos     Int        @default(0)
+  criadoEm     DateTime   @default(now()) @map("criado_em") @db.Timestamptz(6)
+  atualizadoEm DateTime   @default(now()) @updatedAt @map("atualizado_em") @db.Timestamptz(6)
+  fotos        Foto[]
+  registros    Registro[]
+  videos       Video[]
+
+  @@map("produto")
+}
+
+model Registro {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  valor        Decimal?     @default(0.00) @db.Decimal(10, 2)
+  descricao    String?      @default("Sem descrição.")
+  produtoId    String?      @map("produto_id") @db.Uuid
+  quantidade   Int          @default(0)
+  tipo         TipoRegistro
+  criadoEm     DateTime     @default(now()) @map("criado_em") @db.Timestamptz(6)
+  atualizadoEm DateTime     @default(now()) @updatedAt @map("atualizado_em") @db.Timestamptz(6)
+  produto      Produto?     @relation(fields: [produtoId], references: [id], onUpdate: NoAction)
+
+  @@map("registro")
+}
+
+model Usuario {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nome         String   @db.VarChar(255)
+  email        String   @unique @db.VarChar(255)
+  senhaHash    String   @map("senha_hash")
+  criadoEm     DateTime @default(now()) @map("criado_em") @db.Timestamptz(6)
+  atualizadoEm DateTime @default(now()) @updatedAt @map("atualizado_em") @db.Timestamptz(6)
+
+  @@map("usuario")
+}
+
+model Video {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  url_arquivo   String
+  local_arquivo String
+  produto_id    String?  @db.Uuid
+  produto       Produto? @relation(fields: [produto_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("videos")
+}
+
+enum TipoEstado {
+  novo
+  seminovo
+  usado
+
+  @@map("tipo_estado_enum")
+}
+
+enum TipoRegistro {
+  venda
+  compra
+
+  @@map("tipo_registro_enum")
+}
