@@ -1,26 +1,31 @@
 import { Injectable } from '@nestjs/common';
 import { CreateRegistroDto } from './dto/create-registro.dto.js';
 import { UpdateRegistroDto } from './dto/update-registro.dto.js';
+import { RegistroRepository } from './repositories/registro-repository.js';
 
 @Injectable()
 export class RegistroService {
-  create(createRegistroDto: CreateRegistroDto) {
-    return 'This action adds a new registro';
+  constructor(private readonly registroRepository: RegistroRepository) {}
+
+  criarRegistroService(createRegistroDto: CreateRegistroDto){
+    return this.registroRepository.criarRegistroRepository(createRegistroDto);
   }
 
-  findAll() {
-    return `This action returns all registro`;
+  buscarRegistrosService(){
+    return this.registroRepository.buscarRegistrosRepository();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} registro`;
+  async buscarRegistroService(id: string){
+    const registro = await this.registroRepository.buscarRegistroRepository(id);
+    console.log("Regsitro full: ", registro)
+    return registro;
   }
 
-  update(id: number, updateRegistroDto: UpdateRegistroDto) {
-    return `This action updates a #${id} registro`;
+  atulizarResgitroService(id: string, updateRegistroDto: UpdateRegistroDto){
+    return this.registroRepository.atulizarResgitroRepository(id, updateRegistroDto);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} registro`;
+  deletarServiceService(id: string){
+    return this.registroRepository.deletarServiceRepository(id);
   }
 }

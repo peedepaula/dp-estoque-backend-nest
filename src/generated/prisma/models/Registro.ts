@@ -45,6 +45,7 @@ export type RegistroMinAggregateOutputType = {
   tipo: $Enums.TipoRegistro | null
   criadoEm: Date | null
   atualizadoEm: Date | null
+  apagado: boolean | null
 }
 
 export type RegistroMaxAggregateOutputType = {
@@ -56,6 +57,7 @@ export type RegistroMaxAggregateOutputType = {
   tipo: $Enums.TipoRegistro | null
   criadoEm: Date | null
   atualizadoEm: Date | null
+  apagado: boolean | null
 }
 
 export type RegistroCountAggregateOutputType = {
@@ -67,6 +69,7 @@ export type RegistroCountAggregateOutputType = {
   tipo: number
   criadoEm: number
   atualizadoEm: number
+  apagado: number
   _all: number
 }
 
@@ -90,6 +93,7 @@ export type RegistroMinAggregateInputType = {
   tipo?: true
   criadoEm?: true
   atualizadoEm?: true
+  apagado?: true
 }
 
 export type RegistroMaxAggregateInputType = {
@@ -101,6 +105,7 @@ export type RegistroMaxAggregateInputType = {
   tipo?: true
   criadoEm?: true
   atualizadoEm?: true
+  apagado?: true
 }
 
 export type RegistroCountAggregateInputType = {
@@ -112,6 +117,7 @@ export type RegistroCountAggregateInputType = {
   tipo?: true
   criadoEm?: true
   atualizadoEm?: true
+  apagado?: true
   _all?: true
 }
 
@@ -210,6 +216,7 @@ export type RegistroGroupByOutputType = {
   tipo: $Enums.TipoRegistro
   criadoEm: Date
   atualizadoEm: Date
+  apagado: boolean
   _count: RegistroCountAggregateOutputType | null
   _avg: RegistroAvgAggregateOutputType | null
   _sum: RegistroSumAggregateOutputType | null
@@ -244,6 +251,7 @@ export type RegistroWhereInput = {
   tipo?: Prisma.EnumTipoRegistroFilter<"Registro"> | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFilter<"Registro"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Registro"> | Date | string
+  apagado?: Prisma.BoolFilter<"Registro"> | boolean
   produto?: Prisma.XOR<Prisma.ProdutoNullableScalarRelationFilter, Prisma.ProdutoWhereInput> | null
 }
 
@@ -256,6 +264,7 @@ export type RegistroOrderByWithRelationInput = {
   tipo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
   produto?: Prisma.ProdutoOrderByWithRelationInput
 }
 
@@ -271,6 +280,7 @@ export type RegistroWhereUniqueInput = Prisma.AtLeast<{
   tipo?: Prisma.EnumTipoRegistroFilter<"Registro"> | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFilter<"Registro"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Registro"> | Date | string
+  apagado?: Prisma.BoolFilter<"Registro"> | boolean
   produto?: Prisma.XOR<Prisma.ProdutoNullableScalarRelationFilter, Prisma.ProdutoWhereInput> | null
 }, "id">
 
@@ -283,6 +293,7 @@ export type RegistroOrderByWithAggregationInput = {
   tipo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
   _count?: Prisma.RegistroCountOrderByAggregateInput
   _avg?: Prisma.RegistroAvgOrderByAggregateInput
   _max?: Prisma.RegistroMaxOrderByAggregateInput
@@ -302,6 +313,7 @@ export type RegistroScalarWhereWithAggregatesInput = {
   tipo?: Prisma.EnumTipoRegistroWithAggregatesFilter<"Registro"> | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"Registro"> | Date | string
   atualizadoEm?: Prisma.DateTimeWithAggregatesFilter<"Registro"> | Date | string
+  apagado?: Prisma.BoolWithAggregatesFilter<"Registro"> | boolean
 }
 
 export type RegistroCreateInput = {
@@ -312,6 +324,7 @@ export type RegistroCreateInput = {
   tipo: $Enums.TipoRegistro
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   produto?: Prisma.ProdutoCreateNestedOneWithoutRegistrosInput
 }
 
@@ -324,6 +337,7 @@ export type RegistroUncheckedCreateInput = {
   tipo: $Enums.TipoRegistro
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
 }
 
 export type RegistroUpdateInput = {
@@ -334,6 +348,7 @@ export type RegistroUpdateInput = {
   tipo?: Prisma.EnumTipoRegistroFieldUpdateOperationsInput | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   produto?: Prisma.ProdutoUpdateOneWithoutRegistrosNestedInput
 }
 
@@ -346,6 +361,7 @@ export type RegistroUncheckedUpdateInput = {
   tipo?: Prisma.EnumTipoRegistroFieldUpdateOperationsInput | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RegistroCreateManyInput = {
@@ -357,6 +373,7 @@ export type RegistroCreateManyInput = {
   tipo: $Enums.TipoRegistro
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
 }
 
 export type RegistroUpdateManyMutationInput = {
@@ -367,6 +384,7 @@ export type RegistroUpdateManyMutationInput = {
   tipo?: Prisma.EnumTipoRegistroFieldUpdateOperationsInput | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RegistroUncheckedUpdateManyInput = {
@@ -378,6 +396,7 @@ export type RegistroUncheckedUpdateManyInput = {
   tipo?: Prisma.EnumTipoRegistroFieldUpdateOperationsInput | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RegistroListRelationFilter = {
@@ -399,6 +418,7 @@ export type RegistroCountOrderByAggregateInput = {
   tipo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
 }
 
 export type RegistroAvgOrderByAggregateInput = {
@@ -415,6 +435,7 @@ export type RegistroMaxOrderByAggregateInput = {
   tipo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
 }
 
 export type RegistroMinOrderByAggregateInput = {
@@ -426,6 +447,7 @@ export type RegistroMinOrderByAggregateInput = {
   tipo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
 }
 
 export type RegistroSumOrderByAggregateInput = {
@@ -495,6 +517,7 @@ export type RegistroCreateWithoutProdutoInput = {
   tipo: $Enums.TipoRegistro
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
 }
 
 export type RegistroUncheckedCreateWithoutProdutoInput = {
@@ -505,6 +528,7 @@ export type RegistroUncheckedCreateWithoutProdutoInput = {
   tipo: $Enums.TipoRegistro
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
 }
 
 export type RegistroCreateOrConnectWithoutProdutoInput = {
@@ -545,6 +569,7 @@ export type RegistroScalarWhereInput = {
   tipo?: Prisma.EnumTipoRegistroFilter<"Registro"> | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFilter<"Registro"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Registro"> | Date | string
+  apagado?: Prisma.BoolFilter<"Registro"> | boolean
 }
 
 export type RegistroCreateManyProdutoInput = {
@@ -555,6 +580,7 @@ export type RegistroCreateManyProdutoInput = {
   tipo: $Enums.TipoRegistro
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
 }
 
 export type RegistroUpdateWithoutProdutoInput = {
@@ -565,6 +591,7 @@ export type RegistroUpdateWithoutProdutoInput = {
   tipo?: Prisma.EnumTipoRegistroFieldUpdateOperationsInput | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RegistroUncheckedUpdateWithoutProdutoInput = {
@@ -575,6 +602,7 @@ export type RegistroUncheckedUpdateWithoutProdutoInput = {
   tipo?: Prisma.EnumTipoRegistroFieldUpdateOperationsInput | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RegistroUncheckedUpdateManyWithoutProdutoInput = {
@@ -585,6 +613,7 @@ export type RegistroUncheckedUpdateManyWithoutProdutoInput = {
   tipo?: Prisma.EnumTipoRegistroFieldUpdateOperationsInput | $Enums.TipoRegistro
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -598,6 +627,7 @@ export type RegistroSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   tipo?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
   produto?: boolean | Prisma.Registro$produtoArgs<ExtArgs>
 }, ExtArgs["result"]["registro"]>
 
@@ -610,6 +640,7 @@ export type RegistroSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   tipo?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
   produto?: boolean | Prisma.Registro$produtoArgs<ExtArgs>
 }, ExtArgs["result"]["registro"]>
 
@@ -622,6 +653,7 @@ export type RegistroSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   tipo?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
   produto?: boolean | Prisma.Registro$produtoArgs<ExtArgs>
 }, ExtArgs["result"]["registro"]>
 
@@ -634,9 +666,10 @@ export type RegistroSelectScalar = {
   tipo?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
 }
 
-export type RegistroOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "valor" | "descricao" | "produtoId" | "quantidade" | "tipo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["registro"]>
+export type RegistroOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "valor" | "descricao" | "produtoId" | "quantidade" | "tipo" | "criadoEm" | "atualizadoEm" | "apagado", ExtArgs["result"]["registro"]>
 export type RegistroInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   produto?: boolean | Prisma.Registro$produtoArgs<ExtArgs>
 }
@@ -661,6 +694,7 @@ export type $RegistroPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     tipo: $Enums.TipoRegistro
     criadoEm: Date
     atualizadoEm: Date
+    apagado: boolean
   }, ExtArgs["result"]["registro"]>
   composites: {}
 }
@@ -1093,6 +1127,7 @@ export interface RegistroFieldRefs {
   readonly tipo: Prisma.FieldRef<"Registro", 'TipoRegistro'>
   readonly criadoEm: Prisma.FieldRef<"Registro", 'DateTime'>
   readonly atualizadoEm: Prisma.FieldRef<"Registro", 'DateTime'>
+  readonly apagado: Prisma.FieldRef<"Registro", 'Boolean'>
 }
     
 

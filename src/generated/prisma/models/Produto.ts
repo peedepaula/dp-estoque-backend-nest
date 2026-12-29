@@ -52,6 +52,7 @@ export type ProdutoMinAggregateOutputType = {
   vendidos: number | null
   criadoEm: Date | null
   atualizadoEm: Date | null
+  apagado: boolean | null
 }
 
 export type ProdutoMaxAggregateOutputType = {
@@ -66,6 +67,7 @@ export type ProdutoMaxAggregateOutputType = {
   vendidos: number | null
   criadoEm: Date | null
   atualizadoEm: Date | null
+  apagado: boolean | null
 }
 
 export type ProdutoCountAggregateOutputType = {
@@ -80,6 +82,7 @@ export type ProdutoCountAggregateOutputType = {
   vendidos: number
   criadoEm: number
   atualizadoEm: number
+  apagado: number
   _all: number
 }
 
@@ -110,6 +113,7 @@ export type ProdutoMinAggregateInputType = {
   vendidos?: true
   criadoEm?: true
   atualizadoEm?: true
+  apagado?: true
 }
 
 export type ProdutoMaxAggregateInputType = {
@@ -124,6 +128,7 @@ export type ProdutoMaxAggregateInputType = {
   vendidos?: true
   criadoEm?: true
   atualizadoEm?: true
+  apagado?: true
 }
 
 export type ProdutoCountAggregateInputType = {
@@ -138,6 +143,7 @@ export type ProdutoCountAggregateInputType = {
   vendidos?: true
   criadoEm?: true
   atualizadoEm?: true
+  apagado?: true
   _all?: true
 }
 
@@ -239,6 +245,7 @@ export type ProdutoGroupByOutputType = {
   vendidos: number
   criadoEm: Date
   atualizadoEm: Date
+  apagado: boolean
   _count: ProdutoCountAggregateOutputType | null
   _avg: ProdutoAvgAggregateOutputType | null
   _sum: ProdutoSumAggregateOutputType | null
@@ -276,6 +283,7 @@ export type ProdutoWhereInput = {
   vendidos?: Prisma.IntFilter<"Produto"> | number
   criadoEm?: Prisma.DateTimeFilter<"Produto"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Produto"> | Date | string
+  apagado?: Prisma.BoolFilter<"Produto"> | boolean
   fotos?: Prisma.FotoListRelationFilter
   registros?: Prisma.RegistroListRelationFilter
   videos?: Prisma.VideoListRelationFilter
@@ -293,6 +301,7 @@ export type ProdutoOrderByWithRelationInput = {
   vendidos?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
   fotos?: Prisma.FotoOrderByRelationAggregateInput
   registros?: Prisma.RegistroOrderByRelationAggregateInput
   videos?: Prisma.VideoOrderByRelationAggregateInput
@@ -313,6 +322,7 @@ export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
   vendidos?: Prisma.IntFilter<"Produto"> | number
   criadoEm?: Prisma.DateTimeFilter<"Produto"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Produto"> | Date | string
+  apagado?: Prisma.BoolFilter<"Produto"> | boolean
   fotos?: Prisma.FotoListRelationFilter
   registros?: Prisma.RegistroListRelationFilter
   videos?: Prisma.VideoListRelationFilter
@@ -330,6 +340,7 @@ export type ProdutoOrderByWithAggregationInput = {
   vendidos?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
   _count?: Prisma.ProdutoCountOrderByAggregateInput
   _avg?: Prisma.ProdutoAvgOrderByAggregateInput
   _max?: Prisma.ProdutoMaxOrderByAggregateInput
@@ -352,6 +363,7 @@ export type ProdutoScalarWhereWithAggregatesInput = {
   vendidos?: Prisma.IntWithAggregatesFilter<"Produto"> | number
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"Produto"> | Date | string
   atualizadoEm?: Prisma.DateTimeWithAggregatesFilter<"Produto"> | Date | string
+  apagado?: Prisma.BoolWithAggregatesFilter<"Produto"> | boolean
 }
 
 export type ProdutoCreateInput = {
@@ -366,6 +378,7 @@ export type ProdutoCreateInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   fotos?: Prisma.FotoCreateNestedManyWithoutProdutoInput
   registros?: Prisma.RegistroCreateNestedManyWithoutProdutoInput
   videos?: Prisma.VideoCreateNestedManyWithoutProdutoInput
@@ -383,6 +396,7 @@ export type ProdutoUncheckedCreateInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   fotos?: Prisma.FotoUncheckedCreateNestedManyWithoutProdutoInput
   registros?: Prisma.RegistroUncheckedCreateNestedManyWithoutProdutoInput
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutProdutoInput
@@ -400,6 +414,7 @@ export type ProdutoUpdateInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotos?: Prisma.FotoUpdateManyWithoutProdutoNestedInput
   registros?: Prisma.RegistroUpdateManyWithoutProdutoNestedInput
   videos?: Prisma.VideoUpdateManyWithoutProdutoNestedInput
@@ -417,6 +432,7 @@ export type ProdutoUncheckedUpdateInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotos?: Prisma.FotoUncheckedUpdateManyWithoutProdutoNestedInput
   registros?: Prisma.RegistroUncheckedUpdateManyWithoutProdutoNestedInput
   videos?: Prisma.VideoUncheckedUpdateManyWithoutProdutoNestedInput
@@ -434,6 +450,7 @@ export type ProdutoCreateManyInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
 }
 
 export type ProdutoUpdateManyMutationInput = {
@@ -448,6 +465,7 @@ export type ProdutoUpdateManyMutationInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type ProdutoUncheckedUpdateManyInput = {
@@ -462,6 +480,7 @@ export type ProdutoUncheckedUpdateManyInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type ProdutoNullableScalarRelationFilter = {
@@ -481,6 +500,7 @@ export type ProdutoCountOrderByAggregateInput = {
   vendidos?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
 }
 
 export type ProdutoAvgOrderByAggregateInput = {
@@ -502,6 +522,7 @@ export type ProdutoMaxOrderByAggregateInput = {
   vendidos?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
 }
 
 export type ProdutoMinOrderByAggregateInput = {
@@ -516,6 +537,7 @@ export type ProdutoMinOrderByAggregateInput = {
   vendidos?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  apagado?: Prisma.SortOrder
 }
 
 export type ProdutoSumOrderByAggregateInput = {
@@ -565,6 +587,10 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type ProdutoCreateNestedOneWithoutRegistrosInput = {
   create?: Prisma.XOR<Prisma.ProdutoCreateWithoutRegistrosInput, Prisma.ProdutoUncheckedCreateWithoutRegistrosInput>
   connectOrCreate?: Prisma.ProdutoCreateOrConnectWithoutRegistrosInput
@@ -609,6 +635,7 @@ export type ProdutoCreateWithoutFotosInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   registros?: Prisma.RegistroCreateNestedManyWithoutProdutoInput
   videos?: Prisma.VideoCreateNestedManyWithoutProdutoInput
 }
@@ -625,6 +652,7 @@ export type ProdutoUncheckedCreateWithoutFotosInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   registros?: Prisma.RegistroUncheckedCreateNestedManyWithoutProdutoInput
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutProdutoInput
 }
@@ -657,6 +685,7 @@ export type ProdutoUpdateWithoutFotosInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   registros?: Prisma.RegistroUpdateManyWithoutProdutoNestedInput
   videos?: Prisma.VideoUpdateManyWithoutProdutoNestedInput
 }
@@ -673,6 +702,7 @@ export type ProdutoUncheckedUpdateWithoutFotosInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   registros?: Prisma.RegistroUncheckedUpdateManyWithoutProdutoNestedInput
   videos?: Prisma.VideoUncheckedUpdateManyWithoutProdutoNestedInput
 }
@@ -689,6 +719,7 @@ export type ProdutoCreateWithoutRegistrosInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   fotos?: Prisma.FotoCreateNestedManyWithoutProdutoInput
   videos?: Prisma.VideoCreateNestedManyWithoutProdutoInput
 }
@@ -705,6 +736,7 @@ export type ProdutoUncheckedCreateWithoutRegistrosInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   fotos?: Prisma.FotoUncheckedCreateNestedManyWithoutProdutoInput
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutProdutoInput
 }
@@ -737,6 +769,7 @@ export type ProdutoUpdateWithoutRegistrosInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotos?: Prisma.FotoUpdateManyWithoutProdutoNestedInput
   videos?: Prisma.VideoUpdateManyWithoutProdutoNestedInput
 }
@@ -753,6 +786,7 @@ export type ProdutoUncheckedUpdateWithoutRegistrosInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotos?: Prisma.FotoUncheckedUpdateManyWithoutProdutoNestedInput
   videos?: Prisma.VideoUncheckedUpdateManyWithoutProdutoNestedInput
 }
@@ -769,6 +803,7 @@ export type ProdutoCreateWithoutVideosInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   fotos?: Prisma.FotoCreateNestedManyWithoutProdutoInput
   registros?: Prisma.RegistroCreateNestedManyWithoutProdutoInput
 }
@@ -785,6 +820,7 @@ export type ProdutoUncheckedCreateWithoutVideosInput = {
   vendidos?: number
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  apagado?: boolean
   fotos?: Prisma.FotoUncheckedCreateNestedManyWithoutProdutoInput
   registros?: Prisma.RegistroUncheckedCreateNestedManyWithoutProdutoInput
 }
@@ -817,6 +853,7 @@ export type ProdutoUpdateWithoutVideosInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotos?: Prisma.FotoUpdateManyWithoutProdutoNestedInput
   registros?: Prisma.RegistroUpdateManyWithoutProdutoNestedInput
 }
@@ -833,6 +870,7 @@ export type ProdutoUncheckedUpdateWithoutVideosInput = {
   vendidos?: Prisma.IntFieldUpdateOperationsInput | number
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apagado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotos?: Prisma.FotoUncheckedUpdateManyWithoutProdutoNestedInput
   registros?: Prisma.RegistroUncheckedUpdateManyWithoutProdutoNestedInput
 }
@@ -898,6 +936,7 @@ export type ProdutoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   vendidos?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
   fotos?: boolean | Prisma.Produto$fotosArgs<ExtArgs>
   registros?: boolean | Prisma.Produto$registrosArgs<ExtArgs>
   videos?: boolean | Prisma.Produto$videosArgs<ExtArgs>
@@ -916,6 +955,7 @@ export type ProdutoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   vendidos?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
 }, ExtArgs["result"]["produto"]>
 
 export type ProdutoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -930,6 +970,7 @@ export type ProdutoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   vendidos?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
 }, ExtArgs["result"]["produto"]>
 
 export type ProdutoSelectScalar = {
@@ -944,9 +985,10 @@ export type ProdutoSelectScalar = {
   vendidos?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  apagado?: boolean
 }
 
-export type ProdutoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "descricao" | "quantidade" | "valorMinimo" | "valorMaximo" | "localizacao" | "estado" | "vendidos" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["produto"]>
+export type ProdutoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "descricao" | "quantidade" | "valorMinimo" | "valorMaximo" | "localizacao" | "estado" | "vendidos" | "criadoEm" | "atualizadoEm" | "apagado", ExtArgs["result"]["produto"]>
 export type ProdutoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fotos?: boolean | Prisma.Produto$fotosArgs<ExtArgs>
   registros?: boolean | Prisma.Produto$registrosArgs<ExtArgs>
@@ -975,6 +1017,7 @@ export type $ProdutoPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     vendidos: number
     criadoEm: Date
     atualizadoEm: Date
+    apagado: boolean
   }, ExtArgs["result"]["produto"]>
   composites: {}
 }
@@ -1412,6 +1455,7 @@ export interface ProdutoFieldRefs {
   readonly vendidos: Prisma.FieldRef<"Produto", 'Int'>
   readonly criadoEm: Prisma.FieldRef<"Produto", 'DateTime'>
   readonly atualizadoEm: Prisma.FieldRef<"Produto", 'DateTime'>
+  readonly apagado: Prisma.FieldRef<"Produto", 'Boolean'>
 }
     
 

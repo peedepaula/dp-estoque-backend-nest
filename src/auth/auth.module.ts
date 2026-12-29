@@ -5,12 +5,6 @@ import { AuthController } from './auth.controller.js';
 import { AuthRepository } from './repositories/auth.repository.js';
 
 @Module({
-  imports: [
-    JwtModule.register({
-      secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: '15d'}
-    })
-  ],
   controllers: [AuthController],
   providers: [AuthService, AuthRepository],
 })

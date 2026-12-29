@@ -7,11 +7,11 @@ export class AnalyticsController {
 
   @Get("geral")
   analyticsGeralController(){
-    return;
+    return this.analyticsService.analyticsGeralService();
   }
 
   @Get("registros")
   analyticsRegistrosController(){
-    return;
+    return this.analyticsService.analyticsRegistrosService();
   }
 }
