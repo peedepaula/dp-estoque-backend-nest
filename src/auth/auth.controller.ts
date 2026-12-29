@@ -9,7 +9,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post("entrar")
-  create(@Body() entrarAuthDto: EntrarAuthDto) {
+  authEntrarController(@Body() entrarAuthDto: EntrarAuthDto) {
     return this.authService.authEntrarService(entrarAuthDto);
   }
 

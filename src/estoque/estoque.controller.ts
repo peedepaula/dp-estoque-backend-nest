@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, BadRequestException, UploadedFiles, UseInterceptors } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, BadRequestException, UploadedFiles, UseInterceptors, Query } from '@nestjs/common';
 import { EstoqueService } from './estoque.service.js';
 import { CreateProdutoDto } from './dto/create-produto.dto.js';
 import { UpdateProdutoDto, UpdateVendaProduto } from './dto/update-produto.dto.js';
@@ -49,8 +49,8 @@ export class EstoqueController {
 
   @Get("produtos")
   @UseGuards(JwtAuthGuard)
-  buscarProdutosController() {
-    return this.estoqueService.buscarProdutosService();
+  async buscarProdutosController(@Query('cursor') cursor?: string, @Query('busca') busca?: string) {
+    return await this.estoqueService.buscarProdutosService(cursor, busca);
   }
 
   @Get('produto/:id')

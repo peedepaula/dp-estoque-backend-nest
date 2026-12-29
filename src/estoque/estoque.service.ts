@@ -11,8 +11,8 @@ export class EstoqueService {
     return this.estoqueRepository.criarProdutoRepository(createProdutoDto, this.mapearArquivos(files?.fotos), this.mapearArquivos(files?.video));
   }
 
-  buscarProdutosService(){
-    return this.estoqueRepository.buscarProdutosRepository();
+  async buscarProdutosService(cursor?: string, busca?: string){
+    return await this.estoqueRepository.buscarProdutosRepository(cursor, busca);
   }
 
   buscarProdutoService(id: string){

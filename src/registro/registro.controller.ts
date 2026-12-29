@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Query } from '@nestjs/common';
 import { RegistroService } from './registro.service.js';
 import { CreateRegistroDto } from './dto/create-registro.dto.js';
 import { UpdateRegistroDto } from './dto/update-registro.dto.js';
@@ -10,31 +10,31 @@ export class RegistroController {
 
   @Post()
   @UseGuards(JwtAuthGuard)
-  create(@Body() createRegistroDto: CreateRegistroDto) {
+  criarRegistroController(@Body() createRegistroDto: CreateRegistroDto) {
     return this.registroService.criarRegistroService(createRegistroDto);
   }
 
   @Get("registros")
   @UseGuards(JwtAuthGuard)
-  findAll() {
-    return this.registroService.buscarRegistrosService();
+  async buscarRegistrosController(@Query('cursor') cursor?: string, @Query('busca') busca?: string) {
+    return await this.registroService.buscarRegistrosService(cursor, busca);
   }
 
   @Get(':id')
   @UseGuards(JwtAuthGuard)
-  findOne(@Param('id') id: string) {
+  buscarRegistroController(@Param('id') id: string) {
     return this.registroService.buscarRegistroService(id);
   }
 
   @Patch(':id')
   @UseGuards(JwtAuthGuard)
-  update(@Param('id') id: string, @Body() updateRegistroDto: UpdateRegistroDto) {
+  atulizarResgitroController(@Param('id') id: string, @Body() updateRegistroDto: UpdateRegistroDto) {
     return this.registroService.atulizarResgitroService(id, updateRegistroDto);
   }
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
-  remove(@Param('id') id: string) {
+  deletarServiceController(@Param('id') id: string) {
     return this.registroService.deletarServiceService(id);
   }
 }

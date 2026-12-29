@@ -11,8 +11,8 @@ export class RegistroService {
     return this.registroRepository.criarRegistroRepository(createRegistroDto);
   }
 
-  buscarRegistrosService(){
-    return this.registroRepository.buscarRegistrosRepository();
+  async buscarRegistrosService(cursor?: string, busca?: string){
+    return await this.registroRepository.buscarRegistrosRepository(cursor, busca);
   }
 
   async buscarRegistroService(id: string){

@@ -3,7 +3,7 @@ import { promises as fs } from "fs";
 import { PrismaService } from "../../database/prisma.service.js";
 import { UpdateProdutoDto, UpdateVendaProduto } from "../dto/update-produto.dto.js";
 import { CreateProdutoDto } from "../dto/create-produto.dto.js";
-import { TipoRegistro } from "../../generated/prisma/enums.js";
+import { TipoEstado, TipoRegistro } from "../../generated/prisma/enums.js";
 
 type Arquivo = { url_arquivo: string; local_arquivo: string };
 
@@ -21,10 +21,31 @@ export class EstoqueRepository {
             include: { fotos: true, videos: true },
         });
     }
-    buscarProdutosRepository(){
-        return this.prisma.produto.findMany({
+
+    async buscarProdutosRepository(cursor?: string, busca?: string){
+        const limite = 20;
+        const termo = busca?.trim().toLowerCase();
+
+        const numero = Number(termo?.replace('r$', '').replace(/\./g, '').replace(',', '.').trim());
+        const ehValor = !!termo && Number.isFinite(numero) && Math.abs(numero) < 100_000_000;
+
+        const estados = Object.values(TipoEstado).filter((e) => termo && e.startsWith(termo));
+        const texto = { contains: termo, mode: 'insensitive' as const };
+
+        const produtos = await this.prisma.produto.findMany({
+            take: limite+1,
+            ...(cursor && {cursor: {id: cursor}, skip: 1}),
             where: {
-                apagado: false
+                apagado: false,
+                ...(termo && {
+                OR: [
+                    { nome: texto },
+                    { descricao: texto },
+                    { localizacao: texto },
+                    ...(estados.length ? [{ estado: { in: estados } }] : []),
+                    ...(ehValor ? [{ valorMinimo: numero }, { valorMaximo: numero }] : []),
+                ]
+            }),
 
             },
             select:{
@@ -42,10 +63,15 @@ export class EstoqueRepository {
                     }
                 },
             },
-            orderBy: {
-                criadoEm: 'desc',
-            },
+            orderBy:[
+                {criadoEm: 'desc'}, {id: 'desc'}
+            ]
         });
+
+        const itens = produtos.slice(0, limite);
+        const proximoCursor = produtos.length > limite ? itens[itens.length - 1].id : null;
+
+        return {itens, proximoCursor}
     }
 
     buscarProdutoRepository(id: string){
